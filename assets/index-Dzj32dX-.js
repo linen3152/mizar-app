@@ -237,9 +237,9 @@ Uninstall the app as usual. Files you received stay in **Download/Mizar**.
 On your other devices, remove this one from **Paired devices**.
 `,T2=`---
 title: Privacy policy
-description: What the Mizar apps and this website do with your data. There is no Mizar server, no analytics and no telemetry; Google sign-in (a preview from version 0.7.0) stores only a few small encrypted files in your own Google Drive app folder: the device list, key records and recovery copies.
+description: What the Mizar apps and this website do with your data. There is no Mizar server, no analytics and no telemetry; Google sign-in (a preview from version 0.7.0) stores only a few small encrypted files in your own Google Drive app folder: the device list and key records.
 lead: Mizar is built so that the project never receives your data. This policy says exactly what the software does, in plain words first and precisely second.
-version: 1.2
+version: 1.3
 date: 2026-11-30
 date_text: 30 November 2026
 ---
@@ -249,7 +249,7 @@ date_text: 30 November 2026
 - Your screen, input, clipboard and files go directly between your own devices, encrypted.
 - Keys, pairings, settings and logs stay on your devices.
 - Remote access is off until you turn it on. Then public services see an internet address, never what you do.
-- Google sign-in is optional and available as a preview from version 0.7.0. It keeps a few small encrypted files (the device list, key records and recovery copies) in a private folder of your own Google Drive, and cannot see your other files.
+- Google sign-in is optional and available as a preview from version 0.7.0. It keeps a few small encrypted files (the device list and key records) in a private folder of your own Google Drive, and cannot see your other files.
 - Once a day the apps ask GitHub whether there is a new version. Nothing about you is sent.
 - This website sets no cookies and loads nothing from anywhere else.
 
@@ -362,6 +362,7 @@ Signing in is two short steps: Google's own consent screen, then one confirmatio
 Mizar keeps this data only while you use the feature, and you can remove it at any time:
 
 - **Sign out in Mizar** (Settings, on each device): removes the sign-in from that device.
+- **Delete account in Mizar**: removes your devices and Mizar's files from your Google Drive. One small encrypted deletion notice stays, so that devices that were offline learn that the account was deleted; you can remove it with "Delete the stored list" below.
 - **Remove Mizar's access** in your Google Account, under *Security > Your connections to third-party apps and services > Mizar > Delete all connections*: all your devices are signed out and Mizar can no longer reach your account.
 - **Delete the stored list** in Google Drive on the web, under *Settings > Manage apps > Mizar > Options > Delete hidden app data*.
 - **Uninstall Mizar** and choose "remove everything": deletes the local copies.
@@ -419,6 +420,7 @@ Questions about this policy: [the project's issue page](config:issuesUrl).
 | 1.0 | 24 November 2026 | First version |
 | 1.1 | 26 November 2026 | Update checks of the apps; this website's new design |
 | 1.2 | 30 November 2026 | Google sign-in available as a preview (0.7.0); what it stores in Google Drive |
+| 1.3 | 30 November 2026 | From 0.8.0: no recovery copies in Google Drive; the deletion notice left by "Delete account" |
 `,C2=`---
 title: Terms of use
 description: The terms for using the Mizar software and this website: use it only with devices you own or are authorised to control; the software is provided as is, without warranty.
@@ -713,9 +715,9 @@ Mizar 只移除自己安裝的東西，其他一概不碰。同一台電腦上�
 記得到其他裝置的**已配對的裝置**裡，把這一台移除。
 `,U2=`---
 title: 隱私權政策
-description: Mizar 的 App 與這個網站如何處理你的資料。沒有 Mizar 伺服器、沒有流量分析、沒有遙測；Google 登入（自 0.7.0 版起提供預覽版）只會在你自己 Google 雲端硬碟的應用程式專用資料夾裡存放幾個加密的小檔案：裝置清單、金鑰紀錄和復原副本。
+description: Mizar 的 App 與這個網站如何處理你的資料。沒有 Mizar 伺服器、沒有流量分析、沒有遙測；Google 登入（自 0.7.0 版起提供預覽版）只會在你自己 Google 雲端硬碟的應用程式專用資料夾裡存放幾個加密的小檔案：裝置清單和金鑰紀錄。
 lead: Mizar 的設計原則，是讓專案從頭到尾都收不到你的資料。這份政策會先用白話、再用精確的方式，說明軟體實際上做了什麼。
-version: 1.2
+version: 1.3
 date: 2026-11-30
 date_text: 2026 年 11 月 30 日
 ---
@@ -725,7 +727,7 @@ date_text: 2026 年 11 月 30 日
 - 畫面、輸入、剪貼簿和檔案，都加密後直接在你自己的裝置之間傳送。
 - 金鑰、配對紀錄、設定和紀錄檔，都留在你的裝置上。
 - 遠端連線要你開啟才會運作。開啟後，公共服務看得到一個網路位址，但看不到你在做什麼。
-- Google 登入是選用的，自 0.7.0 版起提供預覽版。它只在你自己 Google 雲端硬碟的專用資料夾裡放幾個加密的小檔案（裝置清單、金鑰紀錄和復原副本），看不到你的其他檔案。
+- Google 登入是選用的，自 0.7.0 版起提供預覽版。它只在你自己 Google 雲端硬碟的專用資料夾裡放幾個加密的小檔案（裝置清單和金鑰紀錄），看不到你的其他檔案。
 - App 每天向 GitHub 問一次有沒有新版本，不會送出任何關於你的資料。
 - 這個網站不使用 Cookie，也不從別處載入任何東西。
 
@@ -838,6 +840,7 @@ Windows 與 Android App 每天一次向 GitHub 詢問有沒有新版本，讀取
 只有在你使用這項功能的期間，Mizar 才會保存這些資料，而且你隨時可以移除：
 
 - **在 Mizar 裡登出**（每台裝置的「設定」裡）：移除那台裝置上的登入狀態。
+- **在 Mizar 裡刪除帳號**：移除你的裝置，以及 Mizar 在你 Google 雲端硬碟裡的檔案。會留下一則加密的小型刪除通知，讓當時離線的裝置之後也知道帳號已刪除；你可以用下方的「刪除存放的清單」把它移除。
 - **移除 Mizar 的存取權**：在 Google 帳戶的「安全性 > 你與第三方應用程式和服務的連結 > Mizar > 刪除所有連結」。這會讓你所有的裝置登出，Mizar 也無法再存取你的帳號。
 - **刪除存放的清單**：在網頁版 Google 雲端硬碟的「設定 > 管理應用程式 > Mizar > 選項 > 刪除隱藏的應用程式資料」。
 - **解除安裝 Mizar** 並選擇「全部移除」：刪除裝置上的副本。
@@ -895,6 +898,7 @@ Mizar 裝置之間的所有連線，都以留在裝置上的金鑰加密並驗�
 | 1.0 | 2026 年 11 月 24 日 | 第一版 |
 | 1.1 | 2026 年 11 月 26 日 | App 檢查更新；網站改版 |
 | 1.2 | 2026 年 11 月 30 日 | Google 登入以預覽版推出（0.7.0）；它在 Google 雲端硬碟存放的內容 |
+| 1.3 | 2026 年 11 月 30 日 | 自 0.8.0 起：Google 雲端硬碟不再存放復原副本；「刪除帳號」留下的刪除通知 |
 `,H2=`---
 title: 使用條款
 description: 使用 Mizar 軟體與這個網站的條款：只能用來遙控你自己擁有或已獲授權的裝置；軟體依現況提供，不附任何保證。
