@@ -97,6 +97,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/remote-access/"/>
   </url>
   <url>
+    <loc>https://linen3152.github.io/mizar-app/help/virtual-display/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/virtual-display/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/virtual-display/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/virtual-display/"/>
+  </url>
+  <url>
+    <loc>https://linen3152.github.io/mizar-app/zh-tw/help/virtual-display/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/virtual-display/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/virtual-display/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/virtual-display/"/>
+  </url>
+  <url>
     <loc>https://linen3152.github.io/mizar-app/help/clipboard-and-files/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/clipboard-and-files/"/>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/clipboard-and-files/"/>
