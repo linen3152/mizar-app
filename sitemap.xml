@@ -61,6 +61,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/getting-started-windows/"/>
   </url>
   <url>
+    <loc>https://linen3152.github.io/mizar-app/help/mizar-account/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/mizar-account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/mizar-account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/mizar-account/"/>
+  </url>
+  <url>
+    <loc>https://linen3152.github.io/mizar-app/zh-tw/help/mizar-account/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/mizar-account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/mizar-account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://linen3152.github.io/mizar-app/help/mizar-account/"/>
+  </url>
+  <url>
     <loc>https://linen3152.github.io/mizar-app/help/pairing-with-a-code/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://linen3152.github.io/mizar-app/help/pairing-with-a-code/"/>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://linen3152.github.io/mizar-app/zh-tw/help/pairing-with-a-code/"/>
