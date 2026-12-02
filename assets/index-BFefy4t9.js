@@ -217,7 +217,9 @@ order: 50
 ---
 ## Stays on your devices {#stays}
 
-Keys, paired devices, settings and logs. On Windows they live in \`%ProgramData%\\Mizar\` and \`%LOCALAPPDATA%\\Mizar\`; on Android, in the app's private storage. Nothing is uploaded.
+Keys, settings and logs, and a copy of your device list if you use a [Mizar account](page:help/mizar-account). On Windows they live in \`%ProgramData%\\Mizar\` and \`%LOCALAPPDATA%\\Mizar\`; on Android, in the app's private storage. Nothing is uploaded.
+
+A device you let in with a pairing code is not kept: it may connect for that one session, and nothing about it stays on the PC afterwards.
 
 ## Goes to your other device {#session}
 
@@ -290,7 +292,7 @@ order: 60
 | The program, its shortcut and its entry in Installed apps | Always |
 | The background service, the virtual display driver, the firewall rules | Always, if Mizar installed them |
 | The port opened on your router | Always. If the router cannot be reached, it closes by itself within about two hours |
-| Pairings, settings and logs | With "remove everything" |
+| Keys, settings and logs | With "remove everything" |
 
 Mizar removes what Mizar installed and touches nothing else. Other Windows accounts on the same PC keep their own Mizar data until they delete it.
 
@@ -302,7 +304,7 @@ Uninstall the app as usual. Files you received stay in **Download/Mizar**.
 
 ## Afterwards {#after}
 
-On your other devices, remove this one from **Paired devices**. If it was in your [Mizar account](page:help/mizar-account), remove it there too, or sign out on it before you uninstall.
+If this device is in your [Mizar account](page:help/mizar-account), remove it there, or sign out on it before you uninstall. Devices you let in with a pairing code need nothing: their access ended with their session.
 `,C2=`---
 title: Screen sizes and the virtual display
 summary: Why only a few sizes are offered, and how to switch to Mizar's driver.
@@ -336,15 +338,15 @@ If something still looks wrong, use **Settings > About > Export logs** in Mizar 
 title: Privacy policy
 description: What the Mizar apps and this website do with your data. There is no Mizar server, no analytics and no telemetry; optional Google sign-in stores only a few small encrypted files in your own Google Drive app folder: the device list and key records.
 lead: Mizar is built so that the project never receives your data. This policy says exactly what the software does, in plain words first and precisely second.
-version: 1.4
-date: 2026-12-01
-date_text: 1 December 2026
+version: 1.5
+date: 2026-12-03
+date_text: 3 December 2026
 ---
 ## In short {#summary}
 
 - We collect nothing. There is no Mizar server, no account and no analytics.
 - Your screen, input, clipboard and files go directly between your own devices, encrypted.
-- Keys, pairings, settings and logs stay on your devices.
+- Keys, settings and logs stay on your devices. A pairing lets a device in for one session and is not kept.
 - Remote access is off until you turn it on. Then public services see an internet address, never what you do.
 - Google sign-in is optional. It keeps a few small encrypted files (the device list and key records) in a private folder of your own Google Drive, and cannot see your other files. A PC you add to your account keeps a copy of the sign-in to read that folder.
 - Once a day the apps ask GitHub whether there is a new version. Nothing about you is sent.
@@ -369,8 +371,8 @@ Mizar keeps the following on the devices where you install it, and does not uplo
 | Data | Purpose | Where it is kept |
 | --- | --- | --- |
 | The device's own cryptographic keys | To prove the device's identity to your other devices and to encrypt sessions | Windows: \`%ProgramData%\\Mizar\` (a PC that can be controlled) and \`%LOCALAPPDATA%\\Mizar\` (per Windows account). Android: the app's private storage |
-| The list of paired devices (name, kind, public key) | To know which devices may connect | The same places |
-| Settings, key-mapping profiles, last known addresses of your paired devices | To work the way you set it up and to reconnect quickly | The same places |
+| If you use a Mizar account: a copy of its device list (name, kind, public key) | To know which devices may connect | The same places |
+| Settings, key-mapping profiles, last known addresses of the devices in your account | To work the way you set it up and to reconnect quickly | The same places |
 | Logs | To diagnose problems on that device | The same places. Logs hold events, counts, sizes and error reasons. They do not hold screen content, typed input or clipboard content, and file names appear only if you turn on detailed logging |
 | Files you receive | Because you transferred them | Windows: your Downloads folder, in a subfolder named \`Mizar\`. Android: \`Download/Mizar\` |
 
@@ -378,13 +380,13 @@ You can delete all of it. The Windows uninstaller asks whether to keep or remove
 
 ## Sessions between your devices {#sessions}
 
-When one of your devices controls another, they exchange the screen picture, sound, keyboard, mouse and touch input, and control messages. This travels directly between the two devices and is encrypted end to end with keys created at pairing, which never leave the devices. There is no relay: no third party carries your session, in encrypted form or otherwise.
+When one of your devices controls another, they exchange the screen picture, sound, keyboard, mouse and touch input, and control messages. This travels directly between the two devices and is encrypted end to end with keys made fresh for each session from the two devices' own keys (each device creates its key when Mizar is installed); no key ever leaves the devices. There is no relay: no third party carries your session, in encrypted form or otherwise.
 
-A device can connect only after it has been paired, and pairing needs a person at the controlled device to allow it. A paired device can see the screen, send input, sync the clipboard and transfer files as described below. It cannot run arbitrary commands.
+A device can connect only if it is in your Mizar account, or if a person at the controlled device allowed it with a pairing. A pairing lets the device in for one session: when that session ends, its access ends, and nothing about it is kept on either device. A connected device can see the screen, send input, sync the clipboard and transfer files as described below. It cannot run arbitrary commands.
 
 ## Clipboard and file transfer {#transfer}
 
-Clipboard sync and file transfer happen only inside a session, only between the two paired devices, and inside the same encrypted connection. Nothing is uploaded to any service.
+Clipboard sync and file transfer happen only inside a session, only between the two connected devices, and inside the same encrypted connection. Nothing is uploaded to any service.
 
 Clipboard content that its source marks as sensitive (as password managers do) is not synced and not read, unless you enable that yourself. Received files are saved to your Downloads folder and are never opened automatically. The controlled PC shows the person using it that a remote device listed, fetched or sent files, with counts and sizes.
 
@@ -394,7 +396,7 @@ When a phone is being controlled, files sent to it are saved in its \`Download/M
 
 Remote access (reaching a PC from another network) is **off by default**. While it is off, a Mizar PC uses none of the public services below to be reached.
 
-When you turn it on, Mizar uses public services that are **not operated by the project** to let your paired devices find each other. They are used only for the introduction, never for the session.
+When you turn it on, Mizar uses public services that are **not operated by the project** to let your devices find each other. They are used only for the introduction, never for the session.
 
 | Service | What it is used for | What it can see | What it cannot see |
 | --- | --- | --- | --- |
@@ -422,11 +424,11 @@ A new version is downloaded only when you choose Update. You can turn the daily 
 
 ## Signing in with Google {#google}
 
-**Status: optional, available since version 0.7.0.** Mizar works without it, with devices paired by hand.
+**Status: optional, available since version 0.7.0.** Mizar works without it; each connection then starts with a pairing that lasts one session.
 
 ### Why Mizar asks {#google-why}
 
-So that you can sign in on a new device and see the devices you already own, without pairing each one by hand. Mizar has no server on which to keep that list, so it is kept in your own Google account, in a place only Mizar can use.
+So that you can sign in on a new device and see the devices you already own, and so that they can connect again later without a new pairing each time. Mizar has no server on which to keep that list, so it is kept in your own Google account, in a place only Mizar can use.
 
 ### What Mizar accesses {#google-access}
 
@@ -499,14 +501,14 @@ Mizar is a general-purpose tool and is not directed at children. The project col
 
 ## Security {#security}
 
-All connections between Mizar devices are encrypted and authenticated with keys that stay on the devices. A controlled device ignores devices it has not been paired with. No software is free of defects; if you find a security problem, please report it through [the project's issue page](config:issuesUrl) without publishing details that would put others at risk.
+All connections between Mizar devices are encrypted and authenticated with keys that stay on the devices. A controlled device ignores devices that are neither in its account nor let in by a pairing for the current session. No software is free of defects; if you find a security problem, please report it through [the project's issue page](config:issuesUrl) without publishing details that would put others at risk.
 
 ## Your choices {#choices}
 
 - Use Mizar on your local network only: leave remote access off.
 - Use remote access without public services: turn the public services off in the remote access settings.
-- Do not sign in with Google: pair devices by hand or with a one-time code instead.
-- Remove a device: delete it from "Paired devices" on the device it was paired with.
+- Do not sign in with Google: pair devices by hand or with a one-time code instead, for one session at a time.
+- Remove a device: remove it from your Mizar account. A device let in by a pairing needs nothing; its access ends with its session.
 - Remove everything: uninstall and choose "remove everything".
 
 Depending on where you live, you may have legal rights to access, correct or delete personal data that an organisation holds about you. The project holds none; the data described here is on your own devices and in your own Google account, where you control it directly.
@@ -528,6 +530,7 @@ Questions about this policy: [the project's issue page](config:issuesUrl).
 | 1.2 | 30 November 2026 | Google sign-in available as a preview (0.7.0); what it stores in Google Drive |
 | 1.3 | 30 November 2026 | From 0.8.0: no recovery copies in Google Drive; the deletion notice left by "Delete account" |
 | 1.4 | 1 December 2026 | From 0.9.0: a PC in your account keeps a copy of the sign-in to read its Drive folder; when the apps read Drive; "Online now"; phones your devices can control; file transfer with a phone; Google sign-in no longer called a preview |
+| 1.5 | 3 December 2026 | From 0.9.4: a pairing lets a device in for one session and is not kept; lasting access only through a Mizar account |
 `,E2=`---
 title: Terms of use
 description: The terms for using the Mizar software and this website: use it only with devices you own or are authorised to control; the software is provided as is, without warranty.
@@ -802,7 +805,9 @@ order: 50
 ---
 ## 留在你的裝置上 {#stays}
 
-金鑰、已配對的裝置、設定和紀錄檔。在 Windows 上位於 \`%ProgramData%\\Mizar\` 和 \`%LOCALAPPDATA%\\Mizar\`；在 Android 上位於 App 的私有儲存空間。不會上傳。
+金鑰、設定和紀錄檔；如果你使用 [Mizar 帳號](page:help/mizar-account)，還有一份裝置清單的副本。在 Windows 上位於 \`%ProgramData%\\Mizar\` 和 \`%LOCALAPPDATA%\\Mizar\`；在 Android 上位於 App 的私有儲存空間。不會上傳。
+
+用配對碼放行的裝置不會被記下來：它只能連這一次，連線結束後，電腦上不會留下它的任何資料。
 
 ## 傳到你的另一台裝置 {#session}
 
@@ -875,7 +880,7 @@ order: 60
 | 程式、捷徑，以及「已安裝的應用程式」裡的項目 | 一律移除 |
 | 背景服務、虛擬顯示器驅動程式、防火牆規則 | 只要是 Mizar 裝的，一律移除 |
 | 路由器上開的連接埠 | 一律移除。連不到路由器時，它會在大約兩小時內自己關閉 |
-| 配對紀錄、設定與紀錄檔 | 選「全部移除」時 |
+| 金鑰、設定與紀錄檔 | 選「全部移除」時 |
 
 Mizar 只移除自己安裝的東西，其他一概不碰。同一台電腦上其他 Windows 帳號的 Mizar 資料會留著，由他們自己刪除。
 
@@ -887,7 +892,7 @@ Mizar 只移除自己安裝的東西，其他一概不碰。同一台電腦上�
 
 ## 之後 {#after}
 
-記得到其他裝置的**已配對的裝置**裡，把這一台移除。如果它在你的 [Mizar 帳號](page:help/mizar-account)裡，也請從帳號移除，或在解除安裝前先登出。
+如果這台裝置在你的 [Mizar 帳號](page:help/mizar-account)裡，請從帳號移除它，或在解除安裝前先登出。用配對碼連過的裝置不必處理：連線結束時，它們的權限就已經結束了。
 `,F2=`---
 title: 螢幕大小與虛擬顯示器
 summary: 為什麼只提供幾種大小，以及如何改用 Mizar 的驅動程式。
@@ -921,15 +926,15 @@ order: 35
 title: 隱私權政策
 description: Mizar 的 App 與這個網站如何處理你的資料。沒有 Mizar 伺服器、沒有流量分析、沒有遙測；選用的 Google 登入只會在你自己 Google 雲端硬碟的應用程式專用資料夾裡存放幾個加密的小檔案：裝置清單和金鑰紀錄。
 lead: Mizar 的設計原則，是讓專案從頭到尾都收不到你的資料。這份政策會先用白話、再用精確的方式，說明軟體實際上做了什麼。
-version: 1.4
-date: 2026-12-01
-date_text: 2026 年 12 月 1 日
+version: 1.5
+date: 2026-12-03
+date_text: 2026 年 12 月 3 日
 ---
 ## 重點摘要 {#summary}
 
 - 我們什麼都不蒐集。沒有 Mizar 伺服器，沒有帳號，也沒有流量分析。
 - 畫面、輸入、剪貼簿和檔案，都加密後直接在你自己的裝置之間傳送。
-- 金鑰、配對紀錄、設定和紀錄檔，都留在你的裝置上。
+- 金鑰、設定和紀錄檔，都留在你的裝置上。配對只放行一次連線，不會被保存。
 - 遠端連線要你開啟才會運作。開啟後，公共服務看得到一個網路位址，但看不到你在做什麼。
 - Google 登入是選用的。它只在你自己 Google 雲端硬碟的專用資料夾裡放幾個加密的小檔案（裝置清單和金鑰紀錄），看不到你的其他檔案。加入帳號的電腦會保留一份登入狀態的副本，用來讀取這個資料夾。
 - App 每天向 GitHub 問一次有沒有新版本，不會送出任何關於你的資料。
@@ -954,8 +959,8 @@ Mizar 會在你安裝它的裝置上保存下列資料，而且不會上傳：
 | 資料 | 用途 | 存放位置 |
 | --- | --- | --- |
 | 裝置自己的加密金鑰 | 向你的其他裝置證明身分，並為連線加密 | Windows：\`%ProgramData%\\Mizar\`（可被遙控的電腦）與 \`%LOCALAPPDATA%\\Mizar\`（每個 Windows 帳號各一份）。Android：App 的私有儲存空間 |
-| 已配對裝置的清單（名稱、類型、公開金鑰） | 判斷哪些裝置可以連線 | 同上 |
-| 設定、鍵位對應設定檔、已配對裝置上次使用的位址 | 照你的設定運作，並加快重新連線 | 同上 |
+| 使用 Mizar 帳號時：帳號裝置清單的副本（名稱、類型、公開金鑰） | 判斷哪些裝置可以連線 | 同上 |
+| 設定、鍵位對應設定檔、帳號內裝置上次使用的位址 | 照你的設定運作，並加快重新連線 | 同上 |
 | 紀錄檔 | 在那台裝置上診斷問題 | 同上。紀錄檔記載的是事件、數量、大小與錯誤原因，不包含畫面內容、輸入的文字或剪貼簿內容；只有在你開啟詳細紀錄時才會出現檔名 |
 | 你收到的檔案 | 因為你傳輸了它們 | Windows：你的「下載」資料夾裡名為 \`Mizar\` 的子資料夾。Android：\`Download/Mizar\` |
 
@@ -963,13 +968,13 @@ Mizar 會在你安裝它的裝置上保存下列資料，而且不會上傳：
 
 ## 裝置之間的連線 {#sessions}
 
-當你用一台裝置遙控另一台時，兩台裝置之間會交換螢幕畫面、聲音、鍵盤、滑鼠與觸控輸入，以及控制訊息。這些資料直接在兩台裝置之間傳送，並以配對時產生的金鑰進行端對端加密；金鑰從不離開裝置。Mizar 沒有中轉站：不論加密與否，都沒有第三方轉送你的連線內容。
+當你用一台裝置遙控另一台時，兩台裝置之間會交換螢幕畫面、聲音、鍵盤、滑鼠與觸控輸入，以及控制訊息。這些資料直接在兩台裝置之間傳送，並以每次連線重新產生的金鑰進行端對端加密；這些金鑰由兩台裝置各自的金鑰算出（每台裝置在安裝 Mizar 時產生自己的金鑰）。任何金鑰都不會離開裝置。Mizar 沒有中轉站：不論加密與否，都沒有第三方轉送你的連線內容。
 
-裝置必須先配對才能連線，而配對需要由被控裝置前的人允許。已配對的裝置可以看到畫面、送出輸入，並依下文所述同步剪貼簿與傳輸檔案；它不能執行任意指令。
+只有兩種裝置能連線：在你 Mizar 帳號裡的裝置，以及被控裝置前的人透過配對允許的裝置。配對只放行一次連線：連線結束，權限也跟著結束，兩台裝置都不會保存它的任何資料。連上的裝置可以看到畫面、送出輸入，並依下文所述同步剪貼簿與傳輸檔案；它不能執行任意指令。
 
 ## 剪貼簿與檔案傳輸 {#transfer}
 
-剪貼簿同步與檔案傳輸只會在連線期間、只在兩台已配對的裝置之間進行，而且走的是同一條加密連線。不會有任何內容上傳到任何服務。
+剪貼簿同步與檔案傳輸只會在連線期間、只在連線中的兩台裝置之間進行，而且走的是同一條加密連線。不會有任何內容上傳到任何服務。
 
 來源標示為敏感的剪貼簿內容（密碼管理工具會這樣標示）不會同步，也不會被讀取，除非你自己開啟這個選項。收到的檔案會存進你的「下載」資料夾，而且絕不會自動開啟。遠端裝置瀏覽、取得或送來檔案時，被控的電腦會讓使用它的人看到，並顯示數量與大小。
 
@@ -979,7 +984,7 @@ Mizar 會在你安裝它的裝置上保存下列資料，而且不會上傳：
 
 遠端連線（從其他網路連回電腦）**預設關閉**。關閉時，裝了 Mizar 的電腦不會為了讓別人連到它而使用下列任何公共服務。
 
-開啟之後，Mizar 會使用一些**不是由專案經營**的公共服務，讓你已配對的裝置找到彼此。這些服務只用來牽線，絕不用來傳送連線內容。
+開啟之後，Mizar 會使用一些**不是由專案經營**的公共服務，讓你的裝置找到彼此。這些服務只用來牽線，絕不用來傳送連線內容。
 
 | 服務 | 用途 | 看得到什麼 | 看不到什麼 |
 | --- | --- | --- | --- |
@@ -1007,11 +1012,11 @@ Windows 與 Android App 每天一次向 GitHub 詢問有沒有新版本，讀取
 
 ## 用 Google 帳號登入 {#google}
 
-**狀態：選用，自 0.7.0 版起提供。**不登入也能使用 Mizar，只要手動配對裝置即可。
+**狀態：選用，自 0.7.0 版起提供。**不登入也能使用 Mizar，只是每次連線都要先配對，而配對只放行那一次連線。
 
 ### 為什麼需要登入 {#google-why}
 
-為了讓你在新裝置上登入之後，就能看到你原有的裝置，不必一台一台手動配對。Mizar 沒有伺服器可以存放這份清單，所以清單存放在你自己的 Google 帳號裡，一個只有 Mizar 能使用的地方。
+為了讓你在新裝置上登入之後，就能看到你原有的裝置，而且之後隨時都能再連線，不必每次重新配對。Mizar 沒有伺服器可以存放這份清單，所以清單存放在你自己的 Google 帳號裡，一個只有 Mizar 能使用的地方。
 
 ### Mizar 存取哪些資料 {#google-access}
 
@@ -1084,14 +1089,14 @@ Mizar 是一般用途的工具，並非以兒童為對象。專案不蒐集任�
 
 ## 安全 {#security}
 
-Mizar 裝置之間的所有連線，都以留在裝置上的金鑰加密並驗證身分。被控裝置不會理會沒有配對過的裝置。沒有軟體是毫無缺陷的；如果你發現安全問題，請透過[專案的問題回報頁](config:issuesUrl)告訴我們，並請不要公開會讓其他人陷入風險的細節。
+Mizar 裝置之間的所有連線，都以留在裝置上的金鑰加密並驗證身分。被控裝置只理會帳號裡的裝置，以及這次連線經配對放行的裝置。沒有軟體是毫無缺陷的；如果你發現安全問題，請透過[專案的問題回報頁](config:issuesUrl)告訴我們，並請不要公開會讓其他人陷入風險的細節。
 
 ## 你的選擇 {#choices}
 
 - 只在區域網路裡使用 Mizar：不要開啟遠端連線。
 - 使用遠端連線但不使用公共服務：在遠端連線的設定裡關閉公共服務。
-- 不用 Google 登入：改用手動配對，或用一次性配對碼配對。
-- 移除某台裝置：在與它配對的裝置上，從「已配對的裝置」裡刪除它。
+- 不用 Google 登入：改用手動配對，或用一次性配對碼配對，每次只放行一次連線。
+- 移除某台裝置：從你的 Mizar 帳號移除它。經配對放行的裝置不必處理，連線結束時權限就結束了。
 - 全部移除：解除安裝並選擇「全部移除」。
 
 依你居住的地區，法律可能賦予你查詢、更正或刪除某個組織所持有之個人資料的權利。專案並未持有任何這類資料；這裡提到的資料都在你自己的裝置上和你自己的 Google 帳號裡，由你直接掌控。
@@ -1113,6 +1118,7 @@ Mizar 裝置之間的所有連線，都以留在裝置上的金鑰加密並驗�
 | 1.2 | 2026 年 11 月 30 日 | Google 登入以預覽版推出（0.7.0）；它在 Google 雲端硬碟存放的內容 |
 | 1.3 | 2026 年 11 月 30 日 | 自 0.8.0 起：Google 雲端硬碟不再存放復原副本；「刪除帳號」留下的刪除通知 |
 | 1.4 | 2026 年 12 月 1 日 | 自 0.9.0 起：加入帳號的電腦保留一份登入狀態副本，用來讀取雲端硬碟資料夾；App 何時讀取雲端硬碟；「目前在線上」；可被你的裝置遙控的手機；與手機互傳檔案；Google 登入不再標示為預覽版 |
+| 1.5 | 2026 年 12 月 3 日 | 自 0.9.4 起：配對只放行一次連線，不會被保存；要長期使用，只能透過 Mizar 帳號 |
 `,q2=`---
 title: 使用條款
 description: 使用 Mizar 軟體與這個網站的條款：只能用來遙控你自己擁有或已獲授權的裝置；軟體依現況提供，不附任何保證。
